@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mahotsav Cricket Qualifier Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Mahotsav Cricket Championship Qualifier Management System</h1>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Teams</h5>
+                        <p class="card-text">Manage teams from VFSTR, VLITS, and VPC institutes.</p>
+                        <a href="/teams" class="btn btn-primary">View Teams</a>
+                        <a href="/teams/new" class="btn btn-secondary">Add Team</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Players</h5>
+                        <p class="card-text">Manage player registrations and details.</p>
+                        <a href="/players" class="btn btn-primary">View Players</a>
+                        <a href="/players/new" class="btn btn-secondary">Add Player</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Draw Sheet</h5>
+                        <p class="card-text">Generate qualifier pools for match scheduling.</p>
+                        <a href="/matches/draw-sheet" class="btn btn-primary">Generate Draw</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Promotion Results</h5>
+                        <p class="card-text">View teams promoted to the main championship.</p>
+                        <a href="/matches/promotion-results" class="btn btn-primary">View Results</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Teams by Institute</h5>
+                        <p class="card-text">View registered teams grouped by institute.</p>
+                        <div class="text-center">
+                            <a href="/teams/institute/VFSTR" class="btn btn-outline-primary mr-2">VFSTR</a>
+                            <a href="/teams/institute/VLITS" class="btn btn-outline-primary mr-2">VLITS</a>
+                            <a href="/teams/institute/VPC" class="btn btn-outline-primary">VPC</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cricket-bg"></div>
+</body>
+</html>

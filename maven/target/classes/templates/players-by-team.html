@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Players by Team</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Players of <span th:text="${team.teamName}"></span></h1>
+        <div class="table-responsive">
+            <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Registration Number</th>
+                    <th>Year</th>
+                    <th>Branch</th>
+                    <th>Section</th>
+                    <th>Mobile</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="player : ${players}">
+                    <td th:text="${player.id}"></td>
+                    <td th:text="${player.name}"></td>
+                    <td th:text="${player.registrationNumber}"></td>
+                    <td th:text="${player.year}"></td>
+                    <td th:text="${player.branch}"></td>
+                    <td th:text="${player.section}"></td>
+                    <td th:text="${player.mobileNumber}"></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/teams" class="btn btn-secondary mr-2">Back to Teams</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

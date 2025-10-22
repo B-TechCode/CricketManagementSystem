@@ -1,0 +1,11 @@
+D:\maven\src\main\java\com\example\cricketqualifier\entity\Player.java
+D:\maven\src\main\java\com\example\cricketqualifier\entity\Team.java
+D:\maven\src\main\java\com\example\cricketqualifier\controller\PlayerController.java
+D:\maven\src\main\java\com\example\cricketqualifier\repository\PlayerRepository.java
+D:\maven\src\main\java\com\example\cricketqualifier\repository\TeamRepository.java
+D:\maven\src\main\java\com\example\cricketqualifier\service\PlayerService.java
+D:\maven\src\main\java\com\example\cricketqualifier\controller\MatchController.java
+D:\maven\src\main\java\com\example\cricketqualifier\controller\HomeController.java
+D:\maven\src\main\java\com\example\cricketqualifier\controller\TeamController.java
+D:\maven\src\main\java\com\example\cricketqualifier\service\TeamService.java
+D:\maven\src\main\java\com\example\cricketqualifier\CricketQualifierApplication.java

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Teams by Institute</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Teams from <span th:text="${instituteName}"></span></h1>
+        <div class="table-responsive">
+            <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Team Name</th>
+                    <th>Captain</th>
+                    <th>Vice-Captain</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="team : ${teams}">
+                    <td th:text="${team.id}"></td>
+                    <td th:text="${team.teamName}"></td>
+                    <td th:text="${team.captain}"></td>
+                    <td th:text="${team.viceCaptain}"></td>
+                    <td>
+                        <a th:href="@{/teams/{id}(id=${team.id})}" class="btn btn-info btn-sm">View</a>
+                        <a th:href="@{/players/team/{id}(id=${team.id})}" class="btn btn-success btn-sm">View Players</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

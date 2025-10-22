@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${team.id != null} ? 'Edit Team' : 'Add Team'">Team Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${team.id != null} ? 'Edit Team' : 'Add Team'">Team Form</h1>
+        <form th:action="${team.id != null} ? @{/teams/{id}(id=${team.id})} : @{/teams}" th:object="${team}" method="post">
+            <div class="form-group">
+                <label for="teamName">Team Name</label>
+                <input type="text" class="form-control" id="teamName" th:field="*{teamName}" required>
+            </div>
+            <div class="form-group">
+                <label for="instituteName">Institute Name</label>
+                <select class="form-control" id="instituteName" th:field="*{instituteName}" required>
+                    <option value="">Select Institute</option>
+                    <option value="VFSTR">VFSTR</option>
+                    <option value="VLITS">VLITS</option>
+                    <option value="VPC">VPC</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="captain">Captain</label>
+                <input type="text" class="form-control" id="captain" th:field="*{captain}" required>
+            </div>
+            <div class="form-group">
+                <label for="viceCaptain">Vice-Captain</label>
+                <input type="text" class="form-control" id="viceCaptain" th:field="*{viceCaptain}" required>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary mr-2">Save</button>
+                <a href="/teams" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

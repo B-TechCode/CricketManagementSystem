@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Player Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Player Details</h1>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${player.name}">Player Name</h5>
+                <p class="card-text"><strong>Registration Number:</strong> <span th:text="${player.registrationNumber}"></span></p>
+                <p class="card-text"><strong>Year:</strong> <span th:text="${player.year}"></span></p>
+                <p class="card-text"><strong>Branch:</strong> <span th:text="${player.branch}"></span></p>
+                <p class="card-text"><strong>Section:</strong> <span th:text="${player.section}"></span></p>
+                <p class="card-text"><strong>Mobile Number:</strong> <span th:text="${player.mobileNumber}"></span></p>
+                <p class="card-text"><strong>Team:</strong> <span th:text="${player.team.teamName}"></span></p>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <a th:href="@{/players/{id}/edit(id=${player.id})}" class="btn btn-warning mr-2">Edit</a>
+            <a th:href="@{/players/{id}/delete(id=${player.id})}" class="btn btn-danger mr-2" onclick="return confirm('Are you sure?')">Delete</a>
+            <a href="/players" class="btn btn-secondary mr-2">Back to Players</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

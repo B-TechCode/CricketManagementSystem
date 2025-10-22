@@ -1,0 +1,11 @@
+com\example\cricketqualifier\entity\Player.class
+com\example\cricketqualifier\repository\TeamRepository.class
+com\example\cricketqualifier\service\PlayerService.class
+com\example\cricketqualifier\entity\Team.class
+com\example\cricketqualifier\CricketQualifierApplication.class
+com\example\cricketqualifier\controller\MatchController.class
+com\example\cricketqualifier\controller\PlayerController.class
+com\example\cricketqualifier\repository\PlayerRepository.class
+com\example\cricketqualifier\controller\TeamController.class
+com\example\cricketqualifier\controller\HomeController.class
+com\example\cricketqualifier\service\TeamService.class

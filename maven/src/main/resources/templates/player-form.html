@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${player.id != null} ? 'Edit Player' : 'Add Player'">Player Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${player.id != null} ? 'Edit Player' : 'Add Player'">Player Form</h1>
+        <form th:action="${player.id != null} ? @{/players/{id}(id=${player.id})} : @{/players}" th:object="${player}" method="post">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" required>
+            </div>
+            <div class="form-group">
+                <label for="registrationNumber">Registration Number</label>
+                <input type="text" class="form-control" id="registrationNumber" th:field="*{registrationNumber}" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="text" class="form-control" id="year" th:field="*{year}" required>
+            </div>
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <input type="text" class="form-control" id="branch" th:field="*{branch}" required>
+            </div>
+            <div class="form-group">
+                <label for="section">Section</label>
+                <input type="text" class="form-control" id="section" th:field="*{section}" required>
+            </div>
+            <div class="form-group">
+                <label for="mobileNumber">Mobile Number</label>
+                <input type="text" class="form-control" id="mobileNumber" th:field="*{mobileNumber}" required>
+            </div>
+            <div class="form-group">
+                <label for="team">Team</label>
+                <select class="form-control" id="team" th:field="*{team}" required>
+                    <option value="">Select Team</option>
+                    <option th:if="${selectedTeam != null}" th:value="${selectedTeam.id}" th:text="${selectedTeam.teamName}" selected></option>
+                    <option th:each="team : ${teams}" th:value="${team.id}" th:text="${team.teamName}" th:selected="${selectedTeam != null and team.id == selectedTeam.id}"></option>
+                </select>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary mr-2">Save</button>
+                <a href="/players" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

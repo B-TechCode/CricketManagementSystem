@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Players</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Players</h1>
+        <a href="/players/new" class="btn btn-primary mb-3">Add New Player</a>
+        <div class="table-responsive">
+            <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Registration Number</th>
+                    <th>Year</th>
+                    <th>Branch</th>
+                    <th>Section</th>
+                    <th>Mobile</th>
+                    <th>Team</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="player : ${players}">
+                    <td th:text="${player.id}"></td>
+                    <td th:text="${player.name}"></td>
+                    <td th:text="${player.registrationNumber}"></td>
+                    <td th:text="${player.year}"></td>
+                    <td th:text="${player.branch}"></td>
+                    <td th:text="${player.section}"></td>
+                    <td th:text="${player.mobileNumber}"></td>
+                    <td th:text="${player.team != null} ? ${player.team.teamName} : 'No Team'"></td>
+                    <td>
+                        <a th:href="@{/players/{id}(id=${player.id})}" class="btn btn-info btn-sm">View</a>
+                        <a th:href="@{/players/{id}/edit(id=${player.id})}" class="btn btn-warning btn-sm">Edit</a>
+                        <a th:href="@{/players/{id}/delete(id=${player.id})}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>
